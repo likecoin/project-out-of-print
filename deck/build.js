@@ -413,8 +413,8 @@ s.addText("三種參與方式", { placeholder: "title" });
 s.addText("免費參加，歡迎自由定價支持計劃", { placeholder: "body" });
 
 const joins = [
-  ["我是版權持有人", "作者、譯者、出版社、或已故作者的家屬——只要手上有一本值得重生的絕版書，都歡迎聯絡我們。", "poop@3ook.com"],
-  ["我想當義工", "校對、排版、掃描、修圖、電子書製作、聯絡版權持有人——每一本重生的書，背後都是一班義工。", "poop@3ook.com"],
+  ["我是版權持有人", "作者、譯者、出版社、或已故作者的家屬——只要手上有一本值得重生的絕版書，都歡迎聯絡我們。", "publish@3ook.com"],
+  ["我想當義工", "校對、排版、掃描、修圖、電子書製作、聯絡版權持有人——每一本重生的書，背後都是一班義工。", "publish@3ook.com"],
   ["我想支持計劃", "訂閱 3ook.com 圖書館，支持絕版重生，無限閱聽數千本香港、台灣書籍。", "3ook.com"],
 ];
 joins.forEach(([head, text, cta], i) => {
@@ -433,7 +433,7 @@ joins.forEach(([head, text, cta], i) => {
     color: "F2EADD", isTextBox: true,
   });
 });
-s.addNotes("版權持有人與義工都是 poop@3ook.com；支持計劃請訂閱 3ook.com。");
+s.addNotes("版權持有人與義工都是 publish@3ook.com；支持計劃請訂閱 3ook.com。");
 
 /* ---------------- 11. 結尾 ---------------- */
 
@@ -441,11 +441,11 @@ s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "參與" });
 s.addText("POOP · PROJECT OUT-OF-PRINT", { placeholder: "kicker" });
 s.addText("讓絕版重生", { placeholder: "title" });
 s.addText("好書不該被遺忘，讓絕版重生，讓思想流通。", { placeholder: "body" });
-s.addText("poop.3ook.com　|　poop@3ook.com", {
+s.addText("poop.3ook.com　|　publish@3ook.com", {
   x: M, y: 5.3, w: W, h: 0.45, margin: 0, fontSize: 18, bold: true,
   color: THEME.colors.accent1, isTextBox: true,
 });
-s.addNotes("歡迎聯絡 poop@3ook.com，或到 poop.3ook.com 了解更多。");
+s.addNotes("歡迎聯絡 publish@3ook.com，或到 poop.3ook.com 了解更多。");
 
 /* ---------------- write ---------------- */
 
