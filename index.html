@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>絕版重生計劃</title>
-<meta name="description" content="讓書籍永續流傳，讓思想遍地開花。「絕版重生計劃」由 3ook.com 圖書館發起，協助版權持有人把絕版書製作成電子書，現正招募社會大眾參與。">
+<title>絕版重生計劃｜計劃進展</title>
+<meta name="description" content="「絕版重生計劃」的書目進度：哪些書已經重生、哪些已獲授權、哪些仍在等人接手，以及你可以怎樣參與。">
 <link rel="canonical" href="https://poop.3ook.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="絕版重生計劃">
-<meta property="og:description" content="讓書籍永續流傳，讓思想遍地開花。">
+<meta property="og:title" content="絕版重生計劃｜計劃進展">
+<meta property="og:description" content="哪些書已經重生、哪些已獲授權、哪些仍在等人接手。">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:url" content="https://poop.3ook.com/">
 <meta property="og:image" content="https://poop.3ook.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="634">
-<meta property="og:image:alt" content="絕版重生計劃 — 讓書籍永續流傳 讓思想遍地開花">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://poop.3ook.com/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2350e3c2'/%3E%3Cpath d='M8 8h7a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H8z' fill='%2306241e'/%3E%3Cpath d='M24 8h-3a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h4z' fill='%2306241e' opacity='.7'/%3E%3C/svg%3E">
+<script>
+// 首頁原本的內容搬到 about.html。舊連結如 poop.3ook.com/#faq 仍指向那些段落，轉過去。
+(function () {
+  var h = location.hash.replace(/^#/, "");
+  if (/^(top|brief|background|faq|cases|support)$/.test(h)) location.replace("about.html#" + h);
+})();
+</script>
 <script src="posthog.js" async></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,53 +41,34 @@
   --line:#e4d9c8;
   --card:#fffaf3;
   --shadow:0 1px 2px rgba(45,32,20,.05),0 8px 24px -12px rgba(45,32,20,.18);
-  /* 繁體字形優先：Georgia 等拉丁字體不再排在中文字體之前，最後備援也改為
-     明確的繁體明體，避免掉到通用 serif 時渲染成簡體或日文字形 */
   --serif:"Noto Serif TC","Noto Serif HK","Source Han Serif TC","Source Han Serif TCHK","Noto Serif CJK TC","Songti TC",PMingLiU,MingLiU,serif;
-  /* 同上：拉丁字體不排在中文字體之前，最後備援也改為明確的繁體黑體 */
   --sans:"Noto Sans TC","Noto Sans HK","Source Han Sans TC","Source Han Sans TCHK","Noto Sans CJK TC","PingFang TC","PingFang HK","Microsoft JhengHei",sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#1a1814;
-    --paper-2:#221f1a;
-    --ink:#efe6d8;
-    --ink-2:#cfc3b2;
-    --ink-3:#9d9382;
-    --brand:#50e3c2;
-    --brand-2:#7af0d6;
-    --accent:#50e3c2;
-    --accent-2:#7af0d6;
-    --on-accent:#06241e;
-    --line:#35302a;
-    --card:#1f1c17;
+    --paper:#1a1814;--paper-2:#221f1a;--ink:#efe6d8;--ink-2:#cfc3b2;--ink-3:#9d9382;
+    --brand:#50e3c2;--brand-2:#7af0d6;--accent:#50e3c2;--accent-2:#7af0d6;--on-accent:#06241e;
+    --line:#35302a;--card:#1f1c17;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
   }
 }
 :root[data-theme="dark"]{
   --paper:#1a1814;--paper-2:#221f1a;--ink:#efe6d8;--ink-2:#cfc3b2;--ink-3:#9d9382;
-  --brand:#50e3c2;--brand-2:#7af0d6;--accent:#50e3c2;--accent-2:#7af0d6;--on-accent:#06241e;--line:#35302a;--card:#1f1c17;
+  --brand:#50e3c2;--brand-2:#7af0d6;--accent:#50e3c2;--accent-2:#7af0d6;--on-accent:#06241e;
+  --line:#35302a;--card:#1f1c17;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:var(--sans);font-size:17px;line-height:1.85;
-  letter-spacing:.01em;-webkit-font-smoothing:antialiased;
-}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.85;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--accent-2)}
-.wrap{width:100%;max-width:780px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:var(--serif);line-height:1.35;letter-spacing:.02em}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 16px}
 
-/* nav */
-.nav{
-  position:sticky;top:0;z-index:20;
-  background:color-mix(in srgb,var(--paper) 88%,transparent);
-  backdrop-filter:saturate(1.4) blur(10px);
-  border-bottom:1px solid var(--line);
-}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;gap:16px;height:60px}
 .brand{font-family:var(--serif);font-weight:900;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .nav-links{margin-left:auto;display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
@@ -91,424 +76,138 @@ h1,h2,h3{font-family:var(--serif);line-height:1.35;letter-spacing:.02em}
 .nav-links a{color:var(--ink-2);text-decoration:none;font-size:15px;white-space:nowrap}
 .nav-links a:hover{color:var(--accent)}
 
-/* cover strip — a shelf above the hero, linking into 重生書目 */
-.shelf-band{padding:0;background:var(--paper-2);border-bottom:1px solid var(--line)}  /* section{padding:56px 0} would bloat the strip */
-.shelf{
-  display:flex;gap:10px;padding:14px 16px;
-  width:max-content;max-width:100%;margin:0 auto;   /* centred when it fits, scrolls when it does not */
-  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-}
-.shelf::-webkit-scrollbar{display:none}
-.shelf a{
-  flex:0 0 auto;display:block;width:74px;aspect-ratio:2/3;
-  border-radius:4px;overflow:hidden;background:var(--card);border:1px solid var(--line);
-  box-shadow:0 1px 2px rgba(45,32,20,.06);transition:transform .15s ease,border-color .15s ease;
-}
-.shelf a:hover{transform:translateY(-3px);border-color:var(--brand)}
-.shelf img{display:block;width:100%;height:100%;object-fit:cover}
-@media (max-width:600px){.shelf a{width:62px}.shelf{gap:8px;padding:12px}}
+section{padding:48px 0}
+.sec-head{margin-bottom:26px}
+.sec-head h1,.sec-head h2{margin:0;font-size:clamp(26px,5.5vw,34px);font-weight:700;
+  display:flex;align-items:center;gap:14px}
+.sec-head h1::after,.sec-head h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-head p{margin:10px 0 0;color:var(--ink-3);font-size:16px}
+.band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-/* hero */
-.hero{padding:44px 0 48px;text-align:center;position:relative;overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:-60% -20% auto;height:520px;
-  background:radial-gradient(60% 60% at 50% 40%,color-mix(in srgb,var(--brand) 22%,transparent),transparent 70%);
-  pointer-events:none;
-}
-.kicker{
-  position:relative;display:inline-block;font-size:13px;letter-spacing:.18em;
-  color:var(--accent);font-weight:700;margin:0 0 20px;text-indent:.18em;
-}
-.hero h1{
-  position:relative;margin:0 auto;max-width:20em;
-  font-size:clamp(24px,5vw,38px);font-weight:700;line-height:1.9;   /* 字距沿用 h1,h2,h3 的 .02em */
-}
-.hero .by{position:relative;margin-top:18px;font-size:15px;color:var(--ink-3)}
-.cta-row{position:relative;margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{
-  display:inline-block;padding:13px 26px;border-radius:999px;font-size:16px;font-weight:700;
-  text-decoration:none;border:1px solid transparent;transition:transform .15s ease,background .15s ease;
-}
-.btn:hover{transform:translateY(-1px)}
+/* summary tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.tiles + .tiles{margin-top:14px}
+.tiles + .tiles .tile{padding:14px 16px}
+.tiles + .tiles .tile .n{font-size:27px}
+.tiles + .tiles .tile .k{font-size:13px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.tile .n{font-family:var(--serif);font-size:34px;font-weight:900;color:var(--ink);line-height:1.2}
+.tile .k{margin-top:2px;font-size:14px;color:var(--ink-3)}
+.tile .k b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:1px}
+
+/* progress bar */
+.meter{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:22px 0 10px;
+  border:1px solid var(--line);background:var(--card)}
+.meter span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;font-style:normal}
+
+/* controls + table */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.controls input,.controls select{
+  font:inherit;font-size:15px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.controls input{flex:1 1 240px;min-width:0}
+.controls input:focus,.controls select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.count{font-size:14px;color:var(--ink-3)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.04em;color:var(--ink-3);font-weight:700;white-space:nowrap;
+  position:sticky;top:0;background:var(--card)}
+tbody tr:last-child td{border-bottom:none}
+td.title{font-weight:700;color:var(--ink);min-width:15em}
+td.meta{color:var(--ink-3);white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+
+.note{margin-top:14px;font-size:14px;color:var(--ink-3)}
+.msg{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink-2)}
+
+.help{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.help .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.help h3{margin:0 0 8px;font-size:18px}
+.help p{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-size:15px;font-weight:700;
+  text-decoration:none;border:1px solid transparent}
 .btn-primary{background:var(--brand);color:var(--on-accent)}
 .btn-primary:hover{background:var(--brand-2);color:var(--on-accent)}
 .btn-ghost{border-color:var(--line);color:var(--ink);background:var(--card)}
 .btn-ghost:hover{color:var(--accent);border-color:var(--accent)}
 
-/* 進度摘要（首頁）— 數字由 books.js 讀取公開分頁後填入；讀不到時整節不顯示 */
-/* 進度摘要 —— 現已併入首屏，不再自成一節，故無底色與分隔線。
-   數字由 books.js 讀取公開分頁後填入；讀不到時整塊收起。 */
-.brief{position:relative;margin:32px auto 0;max-width:820px}
-.brief[hidden]{display:none}
-.brief-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
-.brief-tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center;
-  color:inherit;text-decoration:none;transition:border-color .15s ease,transform .15s ease}
-a.brief-tile:hover{border-color:var(--brand);transform:translateY(-1px)}
-a.brief-tile:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.brief-tile .n{font-family:var(--serif);font-size:29px;font-weight:900;color:var(--ink);line-height:1.2}
-.brief-tiles[aria-busy="true"] .brief-tile .n{color:var(--ink-3);opacity:.45}
-.brief-tile .k{margin-top:2px;font-size:13px;color:var(--ink-3);line-height:1.35;text-wrap:balance}
-.brief-tile .k b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
-.brief-more{display:inline-block;margin-top:14px;font-size:15px}
-@media (max-width:600px){.brief-tiles{grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:8px}.brief-tile .n{font-size:24px}.brief-tile .k{font-size:12px}}
-
-/* sections */
-section{padding:56px 0}
-.sec-head{margin-bottom:28px}
-.sec-head h2{
-  margin:0;font-size:clamp(24px,5.5vw,32px);font-weight:700;
-  display:flex;align-items:center;gap:14px;
-}
-.sec-head h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.sec-head p{margin:10px 0 0;color:var(--ink-3);font-size:16px}
-.band{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-
-/* background cards */
-.reasons{display:grid;gap:16px;margin:0;padding:0;list-style:none}
-.reasons li{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:22px 24px;box-shadow:var(--shadow);display:flex;gap:18px;align-items:flex-start;
-}
-.reasons .num{
-  font-family:var(--serif);font-size:15px;font-weight:700;color:var(--accent);
-  border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
-  border-radius:999px;min-width:32px;height:32px;display:grid;place-items:center;flex:none;margin-top:5px;
-}
-.reasons p{margin:0;color:var(--ink-2)}
-.reasons strong{color:var(--ink);font-weight:700}
-
-/* faq */
-.faq{border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line)}
-summary{
-  list-style:none;cursor:pointer;padding:20px 44px 20px 0;position:relative;
-  font-family:var(--serif);font-size:clamp(17px,4vw,19px);font-weight:700;color:var(--ink);
-}
-summary::-webkit-details-marker{display:none}
-summary:hover{color:var(--accent)}
-summary::after{
-  content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;
-  border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);
-  transform:translateY(-70%) rotate(45deg);transition:transform .2s ease;
-}
-details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
-.answer{padding:0 4px 24px;color:var(--ink-2)}
-.answer p{margin:0 0 12px}
-.answer p:last-child{margin-bottom:0}
-.answer ul{margin:0 0 12px;padding-left:1.3em}
-.answer li{margin-bottom:8px}
-
-/* cases */
-.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:26px 18px}
-.case{display:block;text-decoration:none;transition:transform .15s ease}
-a.case:hover{transform:translateY(-3px)}
-/* The cover sits on a tinted block. An absent or failed image leaves that block
-   showing, so the grid keeps its shape either way (alt="" — the title is right below). */
-.cover{
-  display:block;position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;
-  background:var(--paper-2);border:1px solid var(--line);
-  box-shadow:0 1px 2px rgba(45,32,20,.06),0 10px 22px -14px rgba(45,32,20,.35);
-}
-.cover img{display:block;width:100%;height:100%;object-fit:cover}
-a.case:hover .cover{border-color:var(--brand)}
-.case .t{display:block;margin-top:11px;min-height:3.1em;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
-.case .a{display:block;margin-top:3px;font-size:13px;color:var(--ink-3)}
-.case.wip .cover{background:repeating-linear-gradient(135deg,var(--paper-2),var(--paper-2) 9px,var(--card) 9px,var(--card) 18px)}
-.case.wip .t{color:var(--ink-2)}
-.tag{
-  display:inline-block;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.06em;
-  color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:2px;
-}
-
-/* support */
-.support{display:grid;gap:16px}
-.support .item{
-  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);
-}
-.support h3{margin:0 0 8px;font-size:19px}
-.support p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
-.support p:last-child{margin-bottom:0}
-
-footer{
-  border-top:1px solid var(--line);padding:40px 0 56px;
-  color:var(--ink-3);font-size:14px;text-align:center;line-height:2;
-}
+footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--ink-3);font-size:14px;text-align:center;line-height:2}
 footer .mark{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink-2);letter-spacing:.06em}
-@media (max-width:600px){
-  body{font-size:16px}
-  .hero{padding:56px 0 44px}
-  section{padding:44px 0}
-  .brand{font-size:16px}
-}
+@media (max-width:600px){body{font-size:16px}section{padding:38px 0}}
 </style>
 </head>
 <body>
 
 <nav class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="https://poop.3ook.com">絕版重生計劃</a>
+    <a class="brand" href="./">絕版重生計劃</a>
     <div class="nav-links">
-      <a href="#background">背景</a>
-      <a href="#faq">常見問題</a>
-      <a href="#cases">案例</a>
-      <a href="progress.html">進展</a>
-      <a href="#support">參與</a>
+      <a href="about.html">簡介</a>
+      <a href="about.html#background">背景</a>
+      <a href="about.html#faq">常見問題</a>
+      <a href="about.html#cases">案例</a>
+      <a href="about.html#support">參與</a>
     </div>
   </div>
 </nav>
 
-<section class="shelf-band" aria-label="重生書目">
-  <div class="shelf">
-    <a href="https://3ook.com/store/0x3ccd28dfa50a169435002b0bc3a363a0a7e23aa0?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FQD4gvuSKTvcfpUZBsV5_iPFC6wZohPrWrVIV8a-EPGw&amp;width=600" alt="歐洲 12 國 16 天遊" loading="lazy"></a>
-    <a href="https://3ook.com/store/0x20c726bbb3e9718b695d22e019ca3602281c9bfa?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FCGtT-XK5lwW2lDItrQYG06Nl3KwsT6os7omL3u2D0SQ&amp;width=600" alt="〇〇年代：社運結束，耕田繼續" loading="lazy"></a>
-    <a href="https://3ook.com/library/0x009994d8bf90e436f9f96c699208389a11b79762?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FObrzc3eEYoqkbs99Lt359rJxgyvd9jAvw9DXL0LpNvY&amp;width=600" alt="走過火紅的傘下銀髮" loading="lazy"></a>
-    <a href="https://3ook.com/library/0xedb267021d200f9c2b60a7a8aa7ca29fe156ebed?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FILRqLwZ5lPfc3IksGDpQrLFR167zj47ksgXM99AILnw&amp;width=600" alt="七千零七夜：戀戀書廊" loading="lazy"></a>
-    <a href="https://3ook.com/store/0xde54e06d914918277c6c0a4bc779800d5f45ab9e?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FPAGX6aAI5KBhkdLBmzbmaF3lFEx-76x_NBLmmbiEJs4&amp;width=600" alt="北韓迷宮" loading="lazy"></a>
-    <a href="https://3ook.com/store/0x194a69d88e8b1f96df990cc1750d9c828b5ea369?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FxCShGaJVJEZIHfg85WY4VFgYQXYjG-Jmc_5DN-1u3D0&amp;width=600" alt="大事件：記香港 WTO 採訪" loading="lazy"></a>
-    <a href="https://3ook.com/store/0x4a2b36882ec92db6e9735bd0f02db458b74a85d8?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FEXMNMoYk6z5rs-VZN_OpiPC0nH6Z7ZkQCa2uV7RZzJs&amp;width=600" alt="火紅芝大" loading="lazy"></a>
-    <a href="https://3ook.com/store/0x8243b9c9ec6443b865db1a4800c78d5cd3d29941?from=@ckxpress&utm_campaign=poop"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FhaTq4-u6oltQilqT4Ynsli5f60zBEKIx3CwTrdnzxRQ&amp;width=600" alt="馬聞" loading="lazy"></a>
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h1>計劃進展</h1>
+      <p>哪些書已經重生、哪些已獲授權、哪些仍在等人接手。資料直接來自計劃的工作書目，會持續更新。</p>
+    </div>
+    <div id="summary"><div class="msg">載入中⋯</div></div>
   </div>
 </section>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="kicker">POOP: Project Out-Of-Print</p>
-    <!-- 標題用訊息本身。計劃名已在導覽列出現，首屏不再重複一次大字。 -->
-    <h1>讓書籍永續流傳，<br>讓思想遍地開花。</h1>
-    <p class="by">由 <a href="https://3ook.com/library?from=@ckxpress&utm_campaign=poop">3ook.com 圖書館</a> 發起，現正招募社會大眾參與</p>
-
-    <div class="brief" id="brief">
-      <!-- 佔位磚與載入後的結構相同，因此在任何闊度下預留的高度都準確。 -->
-      <div class="brief-tiles" id="brief-tiles" aria-busy="true">
-        <a class="brief-tile" href="progress.html"><div class="n">—</div><div class="k">書目總數</div></a>
-        <a class="brief-tile" href="progress.html#released"><div class="n">—</div><div class="k">已上架</div></a>
-        <a class="brief-tile" href="progress.html#need-text"><div class="n">—</div><div class="k">已授權、<br>缺文本</div></a>
-        <a class="brief-tile" href="progress.html#need-licence"><div class="n">—</div><div class="k">有文本、<br>缺授權</div></a>
-        <a class="brief-tile" href="progress.html#not-started"><div class="n">—</div><div class="k">待義工認領</div></a>
-      </div>
-      <a class="brief-more" href="progress.html">完整書目與進度 →</a>
-    </div>
-
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#support">我要參與</a>
-      <a class="btn btn-ghost" href="#faq">了解計劃</a>
-    </div>
-  </div>
-</header>
-
-<section class="band" id="background">
+<section class="band">
   <div class="wrap">
     <div class="sec-head">
-      <h2>為甚麼</h2>
-      <p>絕版，不只是書店缺貨，而是一本書逐漸從公共記憶中消失。</p>
+      <h2>書目</h2>
+      <p>可用書名、作者或出版社搜尋，亦可按狀態篩選。</p>
     </div>
-    <ul class="reasons">
-      <li>
-        <span class="num">壹</span>
-        <p><strong>紙本書正在被銷毀。</strong>Anthropic 等公司大量購入二手書餵飼 AI，破壞性掃描然後銷毀。書的內容進入了模型，實體卻不復存在。</p>
-      </li>
-      <li>
-        <span class="num">貳</span>
-        <p><strong>圖書館收藏有限。</strong>公共圖書館只收藏部分書籍，很多作品在絕版後難以被公眾接觸到。</p>
-      </li>
-      <li>
-        <span class="num">參</span>
-        <p><strong>絕版是常態，不是例外。</strong>絕大部分書籍，本來就會隨著需求下降，踏入絕版的階段。</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>常見問題</h2>
-      <p>關於理念、版權、材料與費用。</p>
-    </div>
-    <div class="faq">
-
-      <details open>
-        <summary>「絕版重生」計劃抱有甚麼理念？</summary>
-        <div class="answer">
-          <p>讓書籍永續流傳，讓思想遍地開花。</p>
+    <div id="table-area">
+      <noscript>
+        <div class="msg">
+          這一頁的書目需要 JavaScript 才能即時讀取最新進度。
+          你可以改為瀏覽<a href="about.html#cases">計劃簡介頁的重生書目</a>，或來信 <a href="mailto:publish@3ook.com">publish@3ook.com</a> 索取。
         </div>
-      </details>
-
-      <details>
-        <summary>發起計劃的背景？</summary>
-        <div class="answer">
-          <ul>
-            <li>Anthropic 等公司大量購入二手書餵飼 AI，破壞性掃描然後銷毀。</li>
-            <li>公共圖書館只收藏部分書籍，很多作品在絕版後難以被公眾接觸到。</li>
-            <li>絕大部分書籍，本來就會隨著需求下降，踏入絕版的階段。</li>
-          </ul>
-        </div>
-      </details>
-
-      <details>
-        <summary>「絕版重生」計劃由誰發起？</summary>
-        <div class="answer">
-          <p>「絕版重生」由 3ook.com 圖書館發起，現正招募社會大眾參與。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>3ook.com 圖書館是甚麼？</summary>
-        <div class="answer">
-          <p>3ook.com 圖書館是民營的電子圖書館，收藏數千本香港、台灣書籍，持續增加中。</p>
-          <p>3ook.com 圖書館像電子書的 Netflix，讀者可透過 iPhone、Android app 或網站使用，訂閱後無限閱聽，訂閱收益按閱聽時數回饋創作者。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>參與「絕版重生」計劃的書籍，必須要在 3ook.com 上架嗎？</summary>
-        <div class="answer">
-          <p>不一定。</p>
-          <p>3ook.com 圖書館是「絕版重生」計劃的後續配套，但兩者沒有必然關係。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>版權持有人只能自己去上架嗎？</summary>
-        <div class="answer">
-          <p>可以自行處理，也可以交由 <a href="https://3ook.com/library?from=@ckxpress&utm_campaign=poop">3ook.com</a> 代勞。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>敏感書會上架嗎？</summary>
-        <div class="answer">
-          <p>「絕版重生」的重點在協助版權持有人製作電子書，製作後是否在電子書店上架，由版權持有人自行決定；而是否容許上架，則由各電子書店按當地法規決定。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>計劃只針對香港嗎？</summary>
-        <div class="answer">
-          <p>雖然香港的確是絕版書的重災區，但計劃不限定語言及地域，而以華文書籍優先，尤其台灣及香港出版的作品。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>製成的電子書版權誰屬？</summary>
-        <div class="answer">
-          <p>參與「絕版重生」計劃並不影響版權歸屬，原版權持有人將保有電子書的版權，可自由使用，包括私下分發或自行上架各電子書平台。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>我是作者，參與「絕版重生」計劃要得到出版社同意嗎？</summary>
-        <div class="answer">
-          <p>視乎出版合約的具體條文，及合約是否已過期，不一而足。</p>
-          <p>台灣及香港典型的出版合約為期三至五年，如合約包括電子版，在這段期間內，應由出版社參與「絕版重生」計劃。</p>
-          <p>合約期限後，一般而言文本的出版權回歸作者，編輯、排版、封面設計等版權繼續由出版社持有，作者可跟出版社協商取得相關使用權，或由義工重新製作。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>版權持有人需要提供甚麼材料？</summary>
-        <div class="answer">
-          <p>最理想是提供文字檔（InDesign、Word 或純文字）連同印刷用 PDF，內文圖片不用另外提供，我們會從 PDF 裁圖；如有需要，也請提供封面圖及書籍簡介。其次是提供紙本書，由義工逆向製作電子版。</p>
-          <p>如果連紙本書都無法提供，義工會盡力協助搜尋。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>參與計劃需要付費嗎？</summary>
-        <div class="answer">
-          <p>為推動文化保育，計劃免費參加，但歡迎參加者自由定價支持。</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>免費製作電子書，如何持續營運？</summary>
-        <div class="answer">
-          <ul>
-            <li>我們認為最健康的模式是讓書籍持續流通，讓讀者接觸並付費支持。如你認同計劃的意義，請<a href="https://3ook.com/member?from=@ckxpress&utm_campaign=poop">訂閱 3ook.com 圖書館</a>，支持絕版重生，並獲得閱聽所有作品的權利。</li>
-            <li>除了訂閱支持，若你願意付出時間，請<a href="mailto:publish@3ook.com">報名成為計劃的義工</a>。</li>
-          </ul>
-        </div>
-      </details>
-
-      <details>
-        <summary>有甚麼案例嗎？</summary>
-        <div class="answer">
-          <p>有很多，以下是其中一部分，詳見<a href="#cases">重生書目</a>。</p>
-        </div>
-      </details>
-
+      </noscript>
     </div>
   </div>
 </section>
 
-<section class="band" id="cases">
+<section>
   <div class="wrap">
     <div class="sec-head">
-      <h2>重生書目</h2>
-      <p>部分已經或正在重生的作品。完整書目與各書進度，見<a href="progress.html">計劃進展</a>。</p>
+      <h2>你可以怎樣參與</h2>
+      <p>每一本書的重生，都是從有人舉手開始。</p>
     </div>
-    <div class="cases">
-      <a class="case" href="https://3ook.com/store/0x3ccd28dfa50a169435002b0bc3a363a0a7e23aa0?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FQD4gvuSKTvcfpUZBsV5_iPFC6wZohPrWrVIV8a-EPGw&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">歐洲 12 國 16 天遊</span><span class="a">馬國明</span>
-      </a>
-      <a class="case" href="https://3ook.com/store/0x20c726bbb3e9718b695d22e019ca3602281c9bfa?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FCGtT-XK5lwW2lDItrQYG06Nl3KwsT6os7omL3u2D0SQ&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">〇〇年代：社運結束，耕田繼續</span><span class="a">梁景鴻</span>
-      </a>
-      <a class="case" href="https://3ook.com/library/0x009994d8bf90e436f9f96c699208389a11b79762?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FObrzc3eEYoqkbs99Lt359rJxgyvd9jAvw9DXL0LpNvY&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">走過火紅的傘下銀髮</span><span class="a">楊寶熙</span>
-      </a>
-      <a class="case" href="https://3ook.com/library/0xedb267021d200f9c2b60a7a8aa7ca29fe156ebed?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FILRqLwZ5lPfc3IksGDpQrLFR167zj47ksgXM99AILnw&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">七千零七夜：戀戀書廊</span><span class="a">趙良駿</span>
-      </a>
-      <a class="case" href="https://3ook.com/store/0xde54e06d914918277c6c0a4bc779800d5f45ab9e?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FPAGX6aAI5KBhkdLBmzbmaF3lFEx-76x_NBLmmbiEJs4&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">北韓迷宮</span><span class="a">薯伯伯</span>
-      </a>
-      <a class="case" href="https://3ook.com/store/0x194a69d88e8b1f96df990cc1750d9c828b5ea369?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FxCShGaJVJEZIHfg85WY4VFgYQXYjG-Jmc_5DN-1u3D0&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">大事件：記香港 WTO 採訪</span><span class="a">鄭依依等</span>
-      </a>
-      <a class="case" href="https://3ook.com/store/0x4a2b36882ec92db6e9735bd0f02db458b74a85d8?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FEXMNMoYk6z5rs-VZN_OpiPC0nH6Z7ZkQCa2uV7RZzJs&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">火紅芝大</span><span class="a">崔少明</span>
-      </a>
-      <a class="case" href="https://3ook.com/store/0x8243b9c9ec6443b865db1a4800c78d5cd3d29941?from=@ckxpress&utm_campaign=poop">
-        <span class="cover"><img src="https://static.like.co/thumbnail/?url=https%3A%2F%2Fgateway.irys.xyz%2FhaTq4-u6oltQilqT4Ynsli5f60zBEKIx3CwTrdnzxRQ&amp;width=600" alt="" loading="lazy"></span>
-        <span class="t">馬聞</span><span class="a">馬聞義工組</span>
-      </a>
-      <div class="case wip">
-        <span class="cover"></span>
-        <span class="t">Porcelain 白瓷<span class="tag">製作中</span></span><span class="a">李智良</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="support">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>參與計劃</h2>
-      <p>免費參加，歡迎自由定價支持計劃。</p>
-    </div>
-    <div class="support">
+    <div class="help">
       <div class="item">
-        <h3>我是版權持有人</h3>
-        <p>作者、譯者、出版社、或已故作者的家屬——只要手上有一本值得重生的絕版書，都歡迎聯絡我們。提供電子檔最理想，只有紙本書亦可，由義工逆向製作；連紙本都沒有，義工會盡力協助搜尋。版權仍然屬於你。</p>
-        <p><a class="btn btn-primary" href="mailto:publish@3ook.com">publish@3ook.com</a></p>
+        <h3>我手上有這本書</h3>
+        <p>書目中大部分作品，我們連一本紙本都沒有。願意借出或捐出紙本，就能讓它進入製作流程。</p>
+        <p><a class="btn btn-primary" href="mailto:publish@3ook.com?subject=%E6%8F%90%E4%BE%9B%E7%B4%99%E6%9C%AC">publish@3ook.com</a></p>
       </div>
       <div class="item">
-        <h3>我想當義工</h3>
-        <p>校對、排版、掃描、修圖、電子書製作、聯絡版權持有人——每一本重生的書，背後都是一班義工。計劃現正招募社會大眾參與。</p>
-        <p><a class="btn btn-ghost" href="mailto:publish@3ook.com">報名做義工</a></p>
+        <h3>我認識作者或版權持有人</h3>
+        <p>最花時間的一步往往是找到人。你若知道某位作者、譯者或其家屬的近況，一句線索已經幫上大忙。</p>
+        <p><a class="btn btn-ghost" href="mailto:publish@3ook.com?subject=%E4%BD%9C%E8%80%85%E7%B7%9A%E7%B4%A2">提供線索</a></p>
+      </div>
+      <div class="item">
+        <h3>我想動手做</h3>
+        <p>校對、排版、掃描、修圖、電子書製作 —— 書目愈長，愈需要人手。歡迎認領一本。</p>
+        <p><a class="btn btn-ghost" href="mailto:publish@3ook.com?subject=%E5%A0%B1%E5%90%8D%E7%BE%A9%E5%B7%A5">報名做義工</a></p>
       </div>
       <div class="item">
         <h3>我想支持計劃</h3>
-        <p>敬請<a href="https://3ook.com/member?from=@ckxpress&utm_campaign=poop">訂閱 3ook.com 圖書館</a>，支持絕版重生。訂閱後可無限閱聽數千本香港、台灣書籍，訂閱收益亦按閱聽時數回饋創作者。</p>
-        <p><a class="btn btn-primary" href="https://3ook.com/member?from=@ckxpress&utm_campaign=poop">訂閱 3ook.com</a></p>
+        <p>訂閱 3ook.com 圖書館，支持絕版重生，並獲得閱聽所有作品的權利。</p>
+        <p><a class="btn btn-primary" href="https://3ook.com/member?from=@ckxpress&amp;utm_campaign=poop">訂閱 3ook.com</a></p>
       </div>
     </div>
   </div>
@@ -517,61 +216,258 @@ footer .mark{font-family:var(--serif);font-size:16px;font-weight:700;color:var(-
 <footer>
   <div class="wrap">
     <p class="mark">絕版重生計劃</p>
-    <p>由 <a href="https://3ook.com/library?from=@ckxpress&utm_campaign=poop">3ook.com 圖書館</a> 發起<br>讓書籍永續流傳，讓思想遍地開花。</p>
+    <p>由 <a href="https://3ook.com/library?from=@ckxpress&amp;utm_campaign=poop">3ook.com 圖書館</a> 發起<br>讓書籍永續流傳，讓思想遍地開花。</p>
   </div>
 </footer>
 
 <!-- 版本號：books.js 有改動時一併加一，免得新頁面配到瀏覽器快取裡的舊 script。 -->
 <script src="books.js?v=8"></script>
 <script>
-// 首頁只顯示數字；讀不到資料時整節維持隱藏，首頁不會出現錯誤訊息。
 (function () {
   "use strict";
-  POOP.load().then(function (res) {
-    if (res.error || !res.books.length) {        // 讀不到就收起，不留空磚
-      document.getElementById("brief").hidden = true;
-      return;
-    }
-    var counts = POOP.counts(res.books);
-    var host = document.getElementById("brief-tiles");
-    function tile(n, label, color, href) {
-      var t = document.createElement("a");
-      t.className = "brief-tile";
-      t.href = href;
-      // 視覺上是「數字在上、標籤在下」，讀出來就只有「3 已上架」，補一句說清楚。
-      t.setAttribute("aria-label", label + " " + n + " 本");
-      var num = document.createElement("div");
-      num.className = "n";
-      num.textContent = String(n);
-      var k = document.createElement("div");
-      k.className = "k";
-      if (color) {
-        var dot = document.createElement("b");
-        dot.style.background = color;
-        k.appendChild(dot);
-      }
-      // 「已授權、缺文本」這類標籤在頓號處斷行，免得折在半個詞中間
-      var parts = label.split("、");
-      parts.forEach(function (part, i) {
-        if (i) k.appendChild(document.createElement("br"));
-        k.appendChild(document.createTextNode(i < parts.length - 1 ? part + "、" : part));
-      });
-      t.appendChild(num);
+
+  var STATES = POOP.STATES;
+  var GROUPS = POOP.GROUPS || [];     // 合併篩選項，例如「已獲授權」涵蓋三種授權
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function renderSummary(books) {
+    var host = document.getElementById("summary");
+    host.textContent = "";
+    var counts = POOP.counts(books);
+
+    // 首行只放兩個數字：做完了多少，一共多少。
+    var tiles = el("div", "tiles");
+    function tile(n, label, color) {
+      var t = el("div", "tile");
+      t.appendChild(el("div", "n", String(n)));
+      var k = el("div", "k");
+      if (color) { var dot = el("b"); dot.style.background = color; k.appendChild(dot); }
+      k.appendChild(document.createTextNode(label));
       t.appendChild(k);
-      host.appendChild(t);
+      tiles.appendChild(t);
     }
-    host.textContent = "";                       // 清走佔位磚
-    tile(res.books.length, "書目總數", null, "progress.html");
-    // 首頁只放頭條數字（三種授權合成一個）；完整七種狀態在進度頁。
-    var tiles = POOP.briefTiles ? POOP.briefTiles(res.books)
-              : POOP.STATES.map(function (s) {       // 配到舊版 books.js 時的退路
-                  return { n: counts[s.label] || 0, label: s.label, color: s.color, slug: s.slug };
-                });
-    tiles.forEach(function (t) {
-      // slug 來自 books.js；萬一配到沒有 slug 的舊版，寧可連去整頁書目也不要 #undefined。
-      tile(t.n, t.label, t.color, "progress.html" + (t.slug ? "#" + t.slug : ""));
+    var done = counts["已上架"] || 0;
+    var pct = books.length ? Math.round(done / books.length * 100) : 0;
+    tile(done, "已完成（" + pct + "%）", "#50e3c2");
+    tile(books.length, "書目總數", null);
+    host.appendChild(tiles);
+
+    // 第二行把未完成的狀態逐項列出，首行那兩個數字才看得出是由什麼組成。
+    var rest = el("div", "tiles");
+    STATES.forEach(function (s) {
+      if (s.label === "已上架") return;
+      var t = el("div", "tile");
+      t.appendChild(el("div", "n", String(counts[s.label] || 0)));
+      var k = el("div", "k");
+      var dot = el("b"); dot.style.background = s.color;
+      k.appendChild(dot); k.appendChild(document.createTextNode(s.label));
+      t.appendChild(k);
+      rest.appendChild(t);
     });
-    host.removeAttribute("aria-busy");
+    host.appendChild(rest);
+
+    // 進度條分三段；待認領那部分不着色，露出底色就是還未有人接手的書。
+    var groups = POOP.summary(books);
+    var meter = el("div", "meter");
+    groups.forEach(function (g) {
+      if (!g.n) return;
+      var seg = el("span");
+      seg.style.width = (g.n / books.length * 100) + "%";
+      seg.style.background = g.color;
+      seg.title = g.label + " " + g.n + " 本";
+      meter.appendChild(seg);
+    });
+    host.appendChild(meter);
+
+    var legend = el("div", "legend");
+    groups.forEach(function (g) {
+      var span = el("span");
+      var i2 = el("i"); i2.style.background = g.color;
+      span.appendChild(i2);
+      span.appendChild(document.createTextNode(g.label + "　" + g.n + " 本"));
+      legend.appendChild(span);
+    });
+    host.appendChild(legend);
+  }
+
+  function renderTable(books) {
+    var host = document.getElementById("table-area");
+    host.textContent = "";
+
+    var controls = el("div", "controls");
+    var search = el("input");
+    search.type = "search";
+    search.placeholder = "搜尋書名、作者或出版社";
+    search.setAttribute("aria-label", "搜尋書名、作者或出版社");
+    var filter = el("select");
+    filter.setAttribute("aria-label", "按狀態篩選");
+    filter.appendChild(new Option("全部狀態", ""));
+    GROUPS.forEach(function (g) {
+      filter.appendChild(new Option(g.label + "（合計）", "group:" + g.slug));
+    });
+    STATES.forEach(function (s) { filter.appendChild(new Option(s.label, s.label)); });
+    var count = el("span", "count");
+    controls.appendChild(search);
+    controls.appendChild(filter);
+    controls.appendChild(count);
+    host.appendChild(controls);
+
+    var wrap = el("div", "tbl-wrap");
+    var table = document.createElement("table");
+    var thead = document.createElement("thead");
+    var htr = document.createElement("tr");
+    ["書名", "作者／編者", "出版社", "出版年月", "狀態"].forEach(function (h) {
+      htr.appendChild(el("th", null, h));
+    });
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    host.appendChild(wrap);
+
+    var note = el("div", "note", "資料來自計劃的工作書目，持續更新。發現錯漏歡迎來信 ");
+    var mail = el("a", null, "publish@3ook.com");
+    mail.href = "mailto:publish@3ook.com";
+    note.appendChild(mail);
+    note.appendChild(document.createTextNode("。"));
+    host.appendChild(note);
+
+    function draw() {
+      var q = search.value.trim().toLowerCase();
+      var want = filter.value;
+      var wantKeys = null;                 // 選了合併項時，符合其中任何一個狀態都算
+      GROUPS.forEach(function (g) { if ("group:" + g.slug === want) wantKeys = g.keys; });
+      tbody.textContent = "";
+      var shown = 0;
+
+      books.forEach(function (b) {
+        var st = POOP.stateOf(POOP.get(b, "status"));
+        if (wantKeys) { if (wantKeys.indexOf(st.label) === -1) return; }
+        else if (want && st.label !== want) return;
+        if (q) {
+          var hay = [POOP.get(b, "title"), POOP.get(b, "author"), POOP.get(b, "publisher")]
+                      .join(" ").toLowerCase();
+          if (hay.indexOf(q) === -1) return;
+        }
+        shown++;
+
+        var tr = document.createElement("tr");
+        var td1 = el("td", "title");
+        var url = POOP.get(b, "url");
+        if (url && /^https:\/\//.test(url)) {   // 只接受 https，且一律以 textContent 寫入
+          var a = el("a", null, POOP.get(b, "title"));
+          a.href = url;
+          a.rel = "noopener";
+          td1.appendChild(a);
+        } else {
+          td1.appendChild(document.createTextNode(POOP.get(b, "title")));
+        }
+        tr.appendChild(td1);
+        tr.appendChild(el("td", null, POOP.get(b, "author") || "—"));
+        tr.appendChild(el("td", "meta", POOP.get(b, "publisher") || "—"));
+        tr.appendChild(el("td", "meta", POOP.get(b, "date") || "—"));
+
+        var td5 = document.createElement("td");
+        var pill = el("span", "pill", st.label);
+        pill.style.background = st.color;
+        pill.style.color = POOP.readableOn(st.color);
+        td5.appendChild(pill);
+        tr.appendChild(td5);
+
+        tbody.appendChild(tr);
+      });
+
+      count.textContent = "顯示 " + shown + " / " + books.length + " 本";
+      if (!shown) {
+        var tr2 = document.createElement("tr");
+        var td = el("td", null, "沒有符合的書目。");
+        td.colSpan = 5;
+        td.style.color = "var(--ink-3)";
+        tr2.appendChild(td);
+        tbody.appendChild(tr2);
+      }
+    }
+
+    // 網址片段對應篩選的狀態，例如 /#released 直接篩出已上架，
+    // #all 或沒有片段則顯示全部。一條連結就指得到某個狀態的書目。
+    function labelFromHash() {
+      var slug = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim().toLowerCase();
+      if (!slug || slug === "all") return "";
+      for (var g = 0; g < GROUPS.length; g++) {
+        if (GROUPS[g].slug === slug || GROUPS[g].label === slug) return "group:" + GROUPS[g].slug;
+      }
+      for (var i = 0; i < STATES.length; i++) {
+        // 也接受直接寫中文狀態，例如 #已上架
+        if (STATES[i].slug === slug || STATES[i].label === slug) return STATES[i].label;
+      }
+      return null;        // 不認得的片段：當成沒指定，不動現有的選擇
+    }
+
+    function applyHash() {
+      var label = labelFromHash();
+      if (label === null || filter.value === label) return;
+      filter.value = label;
+      draw();
+    }
+
+    // 篩選改動後把片段寫回網址，讓使用者複製到的連結就是眼前這一頁。
+    function writeHash() {
+      var slug = "";
+      STATES.forEach(function (s) { if (s.label === filter.value) slug = s.slug; });
+      GROUPS.forEach(function (g) { if ("group:" + g.slug === filter.value) slug = g.slug; });
+      try {
+        history.replaceState(null, "",
+          location.pathname + location.search + (slug ? "#" + slug : ""));
+      } catch (e) { /* 例如 file:// 下不支援，略過即可 */ }
+    }
+
+    search.addEventListener("input", draw);
+    filter.addEventListener("change", function () { writeHash(); draw(); });
+    window.addEventListener("hashchange", applyHash);
+
+    var fromHash = labelFromHash();
+    if (fromHash) filter.value = fromHash;
+    draw();
+  }
+
+  function fail(message) {
+    var host = document.getElementById("summary");
+    host.textContent = "";
+    var box = el("div", "msg");
+    box.appendChild(document.createTextNode(message + " 你可以改為瀏覽"));
+    var a = el("a", null, "計劃簡介頁的重生書目");
+    a.href = "about.html#cases";
+    box.appendChild(a);
+    box.appendChild(document.createTextNode("，或來信 "));
+    var m = el("a", null, "publish@3ook.com");
+    m.href = "mailto:publish@3ook.com";
+    box.appendChild(m);
+    box.appendChild(document.createTextNode("。"));
+    host.appendChild(box);
+    document.getElementById("table-area").textContent = "";
+  }
+
+  POOP.load().then(function (res) {
+    if (res.error === "html") {
+      fail("書目來源回應的是網頁而非 CSV，發佈網址可能不是 CSV 格式。");
+    } else if (res.error === "formula") {
+      fail("書目來源的試算表公式出錯（" + res.cell + "），進度暫時無法更新。");
+    } else if (res.error === "missing") {
+      fail("書目來源缺少「" + res.missing.join("」「") + "」欄。讀到的欄位為："
+           + (res.found.length ? res.found.slice(0, 12).join("、") : "（空白）") + "。");
+    } else if (res.error) {
+      fail("暫時讀取不到最新書目。");
+    } else {
+      renderSummary(res.books);
+      renderTable(res.books);
+    }
   });
 })();
 </script>

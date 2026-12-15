@@ -1,6 +1,6 @@
 /* 絕版重生計劃 — 共用書目資料層
  *
- * 讀取試算表「已發佈到網路」公開分頁的 CSV，供首頁的進度摘要與 progress.html
+ * 讀取試算表「已發佈到網路」公開分頁的 CSV，供 about.html 的進度摘要與首頁（計劃進展）
  * 共用，避免兩頁各自保存一份解析邏輯而逐漸不一致。
  *
  * 公開分頁只含書名、作者、出版社、出版年月、狀態、上架連結；工作分頁上的
@@ -24,7 +24,7 @@
   var COLS = {};                        // 對應到試算表實際使用的標題
 
   // 顯示次序與顏色；未認得的狀態照原文顯示，不會被靜默歸類。
-  // slug 供 progress.html 的網址片段使用，例如 progress.html#released 直接篩出已上架。
+  // slug 供首頁的網址片段使用，例如 /#released 直接篩出已上架。
   var STATES = [
     { key: "已上架",        label: "已上架",        slug: "released",     color: "#50e3c2" },
     { key: "製作中",        label: "製作中",        slug: "producing",    color: "#0a7059" },
